@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot Studio Academy — STEAM Media Curriculum · Hampton, Virginia</title>
+<meta name="description" content="Spot Studio Academy: a seven-class STEAM media curriculum for Hampton Roads schools, taught inside Spot MultiMedia Center's working production studios.">
+<style>
+  :root{
+    --gold:#D4AF37; --gold-bright:#f3d67a; --gold-dim:#8a7226;
+    --ink:#050505; --panel:#0b0b0e; --panel2:#101016;
+    --text:#f5efdd; --muted:#b8b09a; --line:rgba(212,175,55,.38);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--ink); color:var(--text); font-family:Georgia,'Times New Roman',serif; overflow-x:hidden;}
+  #particles{position:fixed; inset:0; z-index:0; pointer-events:none;}
+  .wrap{position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:0 22px;}
+  .draft-banner{position:relative; z-index:2; text-align:center; font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink); background:linear-gradient(90deg,var(--gold-dim),var(--gold),var(--gold-bright),var(--gold),var(--gold-dim)); padding:9px 12px; font-weight:bold;}
+  header{position:relative; z-index:1; text-align:center; padding:64px 22px 30px;}
+  .logo-plate{display:inline-block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 22px; box-shadow:0 0 34px rgba(212,175,55,.35), inset 0 0 18px rgba(212,175,55,.15);}
+  .logo-plate img{display:block; width:150px; height:150px; object-fit:contain;}
+  .kicker{font-family:Arial,Helvetica,sans-serif; letter-spacing:.34em; text-transform:uppercase; font-size:12px; color:var(--gold); margin-top:34px;}
+  h1{font-size:clamp(38px,7vw,72px); font-weight:normal; letter-spacing:.04em; margin-top:14px; color:#fff; text-shadow:0 0 26px rgba(212,175,55,.55);}
+  h1 .gold{color:var(--gold); text-shadow:0 0 30px rgba(212,175,55,.8);}
+  .sub{font-size:clamp(16px,2.4vw,21px); color:var(--muted); max-width:760px; margin:18px auto 0; line-height:1.65; font-style:italic;}
+  .hero-photo{position:relative; margin:40px auto 0; max-width:1060px; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 0 60px rgba(212,175,55,.25);}
+  .hero-photo img{width:100%; display:block;}
+  .hero-photo::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.72)); pointer-events:none;}
+  .hero-caption{position:absolute; left:0; right:0; bottom:16px; text-align:center; font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-bright); z-index:2;}
+  .rays{position:absolute; left:50%; top:-260px; width:900px; height:900px; transform:translateX(-50%); background:conic-gradient(from 0deg, transparent 0deg, rgba(212,175,55,.10) 12deg, transparent 24deg, rgba(212,175,55,.07) 40deg, transparent 56deg, rgba(212,175,55,.10) 72deg, transparent 88deg, rgba(212,175,55,.06) 104deg, transparent 120deg, rgba(212,175,55,.10) 136deg, transparent 152deg, rgba(212,175,55,.07) 168deg, transparent 184deg, rgba(212,175,55,.10) 200deg, transparent 216deg, rgba(212,175,55,.06) 232deg, transparent 248deg, rgba(212,175,55,.10) 264deg, transparent 280deg, rgba(212,175,55,.07) 296deg, transparent 312deg, rgba(212,175,55,.10) 328deg, transparent 344deg); border-radius:50%; pointer-events:none; animation:spin 90s linear infinite; z-index:0;}
+  @keyframes spin{to{transform:translateX(-50%) rotate(360deg);}}
+  section{padding:70px 0 10px;}
+  .sec-head{text-align:center; margin-bottom:38px;}
+  .sec-head .rule{width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:0 auto 18px;}
+  .sec-head h2{font-size:clamp(28px,4.4vw,44px); font-weight:normal; color:#fff; letter-spacing:.03em;}
+  .sec-head h2 .gold{color:var(--gold);}
+  .sec-head p{color:var(--muted); max-width:700px; margin:14px auto 0; line-height:1.7; font-size:16px;}
+  .wall{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px;}
+  .niche{position:relative; background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .35s ease, box-shadow .35s ease;}
+  .niche:hover{transform:translateY(-5px); box-shadow:0 0 44px rgba(212,175,55,.35);}
+  .niche::before{content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% -10%, rgba(212,175,55,.28), transparent 55%); pointer-events:none; z-index:1;}
+  .niche .ph{height:210px; overflow:hidden;}
+  .niche .ph img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.08);}
+  .niche .body{padding:20px 22px 24px; position:relative; z-index:2;}
+  .niche .num{font-family:Arial,Helvetica,sans-serif; font-size:11px; letter-spacing:.3em; color:var(--gold); text-transform:uppercase;}
+  .niche h3{font-size:23px; font-weight:normal; color:#fff; margin-top:8px;}
+  .niche p{color:var(--muted); font-size:14.5px; line-height:1.65; margin-top:9px;}
+  .niche .meta{font-family:Arial,Helvetica,sans-serif; font-size:11.5px; color:var(--gold-bright); letter-spacing:.08em; margin-top:14px; text-transform:uppercase;}
+  .niche .tap{font-family:Arial,Helvetica,sans-serif; font-size:11px; letter-spacing:.2em; color:var(--gold-dim); margin-top:12px; text-transform:uppercase;}
+  .shelf{height:10px; margin-top:26px; background:linear-gradient(180deg,rgba(212,175,55,.5),rgba(212,175,55,.05)); border-radius:5px; box-shadow:0 14px 30px rgba(0,0,0,.7);}
+  .formats{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px;}
+  .format{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:14px; padding:26px 24px;}
+  .format h3{color:var(--gold); font-weight:normal; font-size:20px; letter-spacing:.02em;}
+  .format p{color:var(--muted); font-size:14.5px; line-height:1.7; margin-top:10px;}
+  .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;}
+  .gitem{position:relative; border:1px solid var(--line); border-radius:14px; overflow:hidden; cursor:pointer; height:230px;}
+  .gitem img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease;}
+  .gitem:hover img{transform:scale(1.05);}
+  .gitem .cap{position:absolute; left:0; right:0; bottom:0; padding:26px 16px 12px; background:linear-gradient(180deg,transparent,rgba(0,0,0,.85)); font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-bright);}
+  .two-col{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px;}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:14px; padding:28px 26px;}
+  .card h3{color:#fff; font-weight:normal; font-size:21px;}
+  .card h3 .gold{color:var(--gold);}
+  .card ul{list-style:none; margin-top:14px;}
+  .card li{color:var(--muted); font-size:14.5px; line-height:1.65; padding:7px 0 7px 20px; position:relative; border-bottom:1px solid rgba(212,175,55,.12);}
+  .card li:last-child{border-bottom:none;}
+  .card li::before{content:"◆"; position:absolute; left:0; color:var(--gold); font-size:9px; top:13px;}
+  .card p{color:var(--muted); font-size:14.5px; line-height:1.7; margin-top:12px;}
+  .capstone{text-align:center; border:1px solid var(--line); border-radius:16px; padding:44px 30px; background:radial-gradient(ellipse at 50% 0%, rgba(212,175,55,.16), var(--panel) 65%);}
+  .capstone h3{font-size:clamp(24px,3.6vw,36px); font-weight:normal; color:#fff;}
+  .capstone h3 .gold{color:var(--gold);}
+  .capstone p{color:var(--muted); max-width:720px; margin:16px auto 0; line-height:1.75; font-size:16px;}
+  .contact{text-align:center; padding-bottom:70px;}
+  .contact .addr{font-size:19px; color:#fff; line-height:1.8;}
+  .contact .addr .gold{color:var(--gold);}
+  .contact a{color:var(--gold-bright); text-decoration:none; border-bottom:1px solid var(--line);}
+  .contact a:hover{color:#fff;}
+  .btn{display:inline-block; margin-top:26px; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink); background:linear-gradient(180deg,var(--gold-bright),var(--gold)); border:none; border-radius:30px; padding:15px 34px; text-decoration:none; font-weight:bold; box-shadow:0 0 26px rgba(212,175,55,.4);}
+  footer{position:relative; z-index:1; text-align:center; padding:34px 22px 46px; border-top:1px solid rgba(212,175,55,.18); font-family:Arial,Helvetica,sans-serif; font-size:12px; color:var(--muted); letter-spacing:.12em; line-height:2;}
+  footer .gold{color:var(--gold);}
+  .lightbox{position:fixed; inset:0; z-index:50; background:rgba(2,2,4,.96); display:none; overflow-y:auto;}
+  .lightbox.open{display:block;}
+  .lb-inner{max-width:880px; margin:0 auto; padding:30px 22px 60px;}
+  .lb-close{position:fixed; top:16px; right:18px; z-index:51; width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:#0b0b0e; color:var(--gold); font-size:22px; cursor:pointer;}
+  .lb-img{width:100%; border:1px solid var(--line); border-radius:14px; box-shadow:0 0 50px rgba(212,175,55,.3); display:block;}
+  .lb-kicker{font-family:Arial,Helvetica,sans-serif; font-size:11px; letter-spacing:.3em; color:var(--gold); text-transform:uppercase; margin-top:26px;}
+  .lb-inner h3{font-size:clamp(26px,4.5vw,40px); font-weight:normal; color:#fff; margin-top:10px;}
+  .lb-meta{font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-bright); margin-top:12px;}
+  .lb-inner h4{font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); margin-top:28px;}
+  .lb-inner p{color:var(--text); line-height:1.8; font-size:16px; margin-top:10px;}
+  .lb-inner ul{list-style:none; margin-top:8px;}
+  .lb-inner li{color:var(--muted); line-height:1.7; font-size:15px; padding:6px 0 6px 20px; position:relative;}
+  .lb-inner li::before{content:"◆"; position:absolute; left:0; color:var(--gold); font-size:9px; top:12px;}
+  @media (max-width:640px){ .niche .ph{height:180px;} .gitem{height:200px;} }
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="draft-banner">Working draft — program name, formats, partnership terms &amp; pricing pending</div>
+<header>
+  <div class="rays"></div>
+  <div class="logo-plate"><img src="assets/spot-logo.jpg" alt="Spot MultiMedia logo"></div>
+  <div class="kicker">Spot MultiMedia Center · Hampton, Virginia</div>
+  <h1>Spot Studio <span class="gold">Academy</span></h1>
+  <p class="sub">A seven-class STEAM media curriculum for Hampton Roads schools — taught inside a working production studio, where students learn the science of light, sound, and signal by making finished pieces of their own.</p>
+  <div class="hero-photo">
+    <img src="assets/book-now-hero.jpg" alt="The cyclorama studio under magenta light">
+    <div class="hero-caption">The Cyclorama Studio · 2809 Build America Drive</div>
+  </div>
+</header>
+
+<div class="wrap">
+<section id="classes">
+  <div class="sec-head">
+    <div class="rule"></div>
+    <h2>The Seven <span class="gold">Classes</span></h2>
+    <p>Every class follows the same rhythm — see it, learn it, make it. A short professional demonstration, guided hands-on instruction, then production time with instructor feedback. Every class ends with a finished piece, not just a worksheet. Tap any class to view it in full.</p>
+  </div>
+  <div class="wall" id="wall"></div>
+  <div class="shelf"></div>
+</section>
+
+<section id="formats">
+  <div class="sec-head">
+    <div class="rule"></div>
+    <h2>How Schools <span class="gold">Bring It In</span></h2>
+    <p>Two grade tracks — Middle School (6–8) and High School (9–12) — delivered in the format that fits the school's calendar.</p>
+  </div>
+  <div class="formats">
+    <div class="format"><h3>Field-Trip Intensives</h3><p>One or two full sessions at the studio. Students rotate through the rooms, complete the class lab, and leave with a finished piece the same day.</p></div>
+    <div class="format"><h3>After-School Series</h3><p>The seven classes run in sequence over a term, building toward the capstone Studio Showcase. The deepest route through the curriculum.</p></div>
+    <div class="format"><h3>Semester CTE</h3><p>An expansion route aligning the classes with a school's Career and Technical Education schedule across a full semester.</p></div>
+    <div class="format"><h3>Summer Camp</h3><p>An expansion route compressing the series into a summer production camp, ending in a public showcase.</p></div>
+  </div>
+</section>
+
+<section id="facility">
+  <div class="sec-head">
+    <div class="rule"></div>
+    <h2>Inside the <span class="gold">Studio</span></h2>
+    <p>Spot MultiMedia Center is a working production complex — cyclorama video studio with professional lighting, podcast studio, recording studio, and editing room. Students learn on the same equipment and in the same rooms where client work is made. Tap any room to view it in full.</p>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="alignment">
+  <div class="two-col">
+    <div class="card">
+      <h3>Virginia <span class="gold">Alignment</span></h3>
+      <p>The curriculum maps to Virginia's Arts, Audio/Video Technology &amp; Communications cluster as a planning aid for schools:</p>
+      <ul>
+        <li>Television and Media Production I–III (codes 8688–8690)</li>
+        <li>Radio Broadcasting &amp; Journalism (8640–8641)</li>
+        <li>Commercial Photography (8628–8629)</li>
+        <li>Video &amp; Media Technology (8497)</li>
+        <li>Credential pathways: Adobe Certified Professional, NOCTI, Workplace Readiness</li>
+      </ul>
+      <p>This mapping is offered as an aid to course planning; it is not a claim of state approval.</p>
+    </div>
+    <div class="card">
+      <h3>Safety &amp; <span class="gold">Supervision</span></h3>
+      <ul>
+        <li>Students are supervised at all times; no student operates equipment unsupervised.</li>
+        <li>Studio safety briefing opens every session — cables, lighting stands, electrical load, and hearing-safe monitoring levels.</li>
+        <li>Equipment is checked out and returned by name; damage or faults are reported to the instructor immediately.</li>
+        <li>Recording and photography of students follows the school's own media-release rules.</li>
+        <li>AI-generated work is disclosed in writing — what the AI did, and what the student did.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="capstone">
+  <div class="capstone">
+    <h3>The Capstone — <span class="gold">Studio Showcase</span></h3>
+    <p>The series ends where professional work ends: in front of an audience. Each student presents one finished piece — a recorded track, a video segment, a graphics package, a campaign — with a one-page production note explaining the choices behind it. Families and school staff are invited; the studio floor becomes the gallery.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="sec-head">
+    <div class="rule"></div>
+    <h2>Bring the Academy to <span class="gold">Your School</span></h2>
+  </div>
+  <p class="addr"><span class="gold">Spot MultiMedia Center</span><br>2809 Build America Drive · Hampton, VA 23666<br><a href="mailto:contact@spotmultimediacenter.com">contact@spotmultimediacenter.com</a> · <a href="tel:+17572381309">757-238-1309</a></p>
+  <a class="btn" href="mailto:contact@spotmultimediacenter.com?subject=Spot%20Studio%20Academy%20—%20School%20Inquiry">Start a Conversation</a>
+</section>
+</div>
+
+<footer>
+  SPOT STUDIO ACADEMY · A WORKING DRAFT, NOVEMBER 2026<br>
+  Program name, grade band, format order, partnership terms, and pricing remain to be settled.<br>
+  <span class="gold">◆</span> Photography: Spot MultiMedia Center, Hampton, Virginia <span class="gold">◆</span>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <div class="lb-inner" id="lbInner"></div>
+</div>
+
+<script>
+const CLASSES = [
+  {n:1, title:"STEAM in the Studio", room:"Whole facility", sessions:"1–2 sessions", img:"assets/book-now-hero.jpg",
+   short:"The science underneath every production — how light behaves, how sound travels, and how a signal moves from microphone and camera to finished file.",
+   learn:["How light behaves and is measured — optics, color temperature, exposure mathematics","How sound travels and is captured — acoustics, frequency, decibels","How signals flow from microphone and camera to file — analog-to-digital conversion, data rates, storage","The engineering logic of a production workflow"],
+   make:"A guided studio measurement lab — light readings, sound levels, and a signal-flow map of one complete production chain, presented to the class."},
+  {n:2, title:"The Actual Studio", room:"Whole facility", sessions:"1–2 sessions", img:"assets/room-studio.jpg",
+   short:"How a professional studio actually runs — its rooms, its roles, its booking, and the discipline that carries a production from setup to wrap.",
+   learn:["The rooms of a production complex and what each is for","Production roles — who does what on a working set","Booking, setup-to-wrap workflow, and studio etiquette","Safety around lighting, cabling, and electrical load"],
+   make:"A mock production day — students staff the roles, run a short shoot from call time to wrap, and strike the set to professional standard."},
+  {n:3, title:"Music Engineering", room:"Recording studio", sessions:"2–3 sessions", img:"assets/room-recording-gwhite.jpg",
+   short:"The recording chain from microphone to master — how a performance becomes a track, and how an engineer shapes it at the console.",
+   learn:["The recording chain — microphone, interface, DAW, monitors","Gain staging and hearing-safe monitoring levels","Mixing — balance, EQ, and effects with intention","Mastering — preparing a finished track for release"],
+   make:"A recorded track and rough mix, engineered by the student at the console with instructor feedback."},
+  {n:4, title:"Camera Settings and Use", room:"Cyclorama studio", sessions:"2–3 sessions", img:"assets/about-shoot.jpg",
+   short:"The camera as an instrument — exposure, lenses, and light, learned by shooting real footage under professional lighting.",
+   learn:["The exposure triangle — aperture, shutter speed, ISO","Lenses and focal length; white balance","Frame rates and what they do to motion","Lighting a subject on the cyclorama"],
+   make:"A shot-for-shot exercise and a finished 60–90 second video segment, shot and lit by the student."},
+  {n:5, title:"Graphics", room:"Editing room", sessions:"2 sessions", img:"assets/room-editing-cave.jpg",
+   short:"The visual layer of media — titles, motion graphics, and the identity work that makes a production recognizable at a glance.",
+   learn:["Titles and lower thirds that read cleanly","Motion graphics fundamentals","Photo retouching and color correction","Thumbnails and visual identity — consistency across pieces"],
+   make:"A complete graphics package and a five-image series with a consistent visual identity."},
+  {n:6, title:"AI Generation Education", room:"Podcast studio", sessions:"2 sessions", img:"assets/room-podcast.jpg",
+   short:"How AI generation actually works — prompt craft, workflow, and the judgment to tell strong output from weak, with honest disclosure of what the machine did.",
+   learn:["How generative models produce image, audio, and text","Prompt craft — directing a model with precision","Workflow — from generation to finished, edited piece","Quality judgment: checking output against intent","Ethics and disclosure — a written note on what the AI did versus what the student did"],
+   make:"A finished piece built with AI tools, accompanied by the student's written disclosure note."},
+  {n:7, title:"Marketing Content Creation", room:"Recording studio", sessions:"2 sessions", img:"assets/room-recording-sunny.jpg",
+   short:"Turning finished work into an audience — short-form formats, campaign planning, and how content becomes income.",
+   learn:["Short-form formats and what each platform rewards","Campaign planning — one idea, many pieces","Hooks, captions, and calls to action","Reading analytics and adjusting","The path from content to income"],
+   make:"A one-page campaign plan and one finished, publish-ready piece of content."}
+];
+const ROOMS = [
+  {img:"assets/room-studio.jpg", cap:"Cyclorama Studio", desc:"The main video studio — a seamless cyclorama wall under professional lighting, dressed here in green for a music shoot. Students light and shoot here in Classes 1, 2, and 4."},
+  {img:"assets/room-podcast.jpg", cap:"Podcast Studio", desc:"The podcast room with its ON AIR sign, two chairs, and boom microphones — home to Class 6's discussions of AI, media, and ethics, and to student recording sessions."},
+  {img:"assets/room-recording-gwhite.jpg", cap:"Recording Studio", desc:"The mixing console, where Class 3 students learn the recording chain and engineer their own tracks under supervision."},
+  {img:"assets/room-recording-sunny.jpg", cap:"The Engineer's Chair", desc:"A working session on screen — the same DAW workflow students practice in Music Engineering and Marketing Content Creation."},
+  {img:"assets/room-editing-cave.jpg", cap:"The Editing Room", desc:"Two editing workstations — 'the cave' — where Class 5 students build titles, motion graphics, and visual identity packages."},
+  {img:"assets/about-shoot.jpg", cap:"On Set", desc:"A camera operator at work with LED tube lighting — the kind of production students staff and shoot during the mock production day."}
+];
+const wall = document.getElementById('wall');
+CLASSES.forEach(c=>{
+  const d=document.createElement('div'); d.className='niche';
+  d.innerHTML=`<div class="ph"><img src="${c.img}" alt="${c.title}"></div>
+    <div class="body"><div class="num">Class ${c.n}</div><h3>${c.title}</h3><p>${c.short}</p>
+    <div class="meta">${c.room} · ${c.sessions}</div><div class="tap">Tap to view in full ◆</div></div>`;
+  d.onclick=()=>openClass(c); wall.appendChild(d);
+});
+const gal=document.getElementById('gallery');
+ROOMS.forEach(r=>{
+  const d=document.createElement('div'); d.className='gitem';
+  d.innerHTML=`<img src="${r.img}" alt="${r.cap}"><div class="cap">${r.cap}</div>`;
+  d.onclick=()=>openRoom(r); gal.appendChild(d);
+});
+const lb=document.getElementById('lightbox'), lbInner=document.getElementById('lbInner');
+function openClass(c){
+  lbInner.innerHTML=`<img class="lb-img" src="${c.img}" alt="${c.title}">
+    <div class="lb-kicker">Spot Studio Academy · Class ${c.n}</div><h3>${c.title}</h3>
+    <div class="lb-meta">${c.room} · ${c.sessions} · Grades 6–12</div>
+    <h4>What Students Learn</h4><ul>${c.learn.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <h4>What Students Make</h4><p>${c.make}</p>
+    <h4>How It Runs</h4><p>See it — learn it — make it: a short professional demonstration, guided hands-on instruction, then production time with instructor feedback. Student workbooks and teacher manuals accompany every class.</p>`;
+  lb.classList.add('open'); document.body.style.overflow='hidden'; lb.scrollTop=0;
+}
+function openRoom(r){
+  lbInner.innerHTML=`<img class="lb-img" src="${r.img}" alt="${r.cap}">
+    <div class="lb-kicker">Spot MultiMedia Center</div><h3>${r.cap}</h3><p>${r.desc}</p>`;
+  lb.classList.add('open'); document.body.style.overflow='hidden'; lb.scrollTop=0;
+}
+document.getElementById('lbClose').onclick=()=>{lb.classList.remove('open'); document.body.style.overflow='';};
+lb.addEventListener('click',e=>{ if(e.target===lb){lb.classList.remove('open'); document.body.style.overflow='';} });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){lb.classList.remove('open'); document.body.style.overflow='';} });
+const cv=document.getElementById('particles'), ctx=cv.getContext('2d');
+let W,H,parts=[];
+function resize(){W=cv.width=innerWidth; H=cv.height=innerHeight;}
+resize(); addEventListener('resize',resize);
+for(let i=0;i<70;i++) parts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.00045+.00012,o:Math.random()*.55+.15});
+(function tick(){
+  ctx.clearRect(0,0,W,H);
+  parts.forEach(p=>{
+    p.y-=p.s; if(p.y<0){p.y=1; p.x=Math.random();}
+    ctx.beginPath(); ctx.arc(p.x*W,p.y*H,p.r,0,7);
+    ctx.fillStyle=`rgba(212,175,55,${p.o})`; ctx.shadowColor='rgba(212,175,55,.8)'; ctx.shadowBlur=6; ctx.fill(); ctx.shadowBlur=0;
+  });
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
